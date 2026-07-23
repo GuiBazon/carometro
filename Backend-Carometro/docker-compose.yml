@@ -1,0 +1,27 @@
+# Docker Compose -> Orquestador de Containers
+
+services: # Containers
+  app:
+    build: .
+    ports:
+      - "5000:5000" # Host : Container
+    volumes:
+      - .:/usr/app 
+      - /usr/app/node_modules
+    depends_on:
+      - db
+  
+  db:
+    image: mysql:8.0 # Docker hub (v8 mais compativel)
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: carometer
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./mysql_init:/docker-entrypoint-initdb.d # Execução automática de inicialização (pasta interna)
+
+volumes:
+  db_data:
